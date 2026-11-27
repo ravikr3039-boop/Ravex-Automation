@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowRight, Award, BarChart3, CheckCircle2, ChevronDown, ChevronRight, CircuitBoard,
-  ClipboardCheck, Factory, Gauge, Mail, Menu, MonitorCog, Phone, Play, Settings,
+  ClipboardCheck, Factory, Gauge, Mail, Menu, MessageCircle, MonitorCog, Phone, Play, Settings,
   ShieldCheck, Users, X, Zap
 } from 'lucide-react'
 import './App.css'
 
 const courses = [
-  { id: 'plc', title: 'PLC Programming', short: 'Logic, I/O, timers, counters and real machine control.', icon: CircuitBoard, duration: '8 Weeks', level: 'Beginner', image: '/siemens-plc.webp', topics: ['PLC architecture', 'Ladder Logic', 'Timers and counters', 'Analog I/O', 'Diagnostics'], project: 'Automatic bottle filling and sorting system' },
-  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '6 Weeks', level: 'Beginner', image: '/hmi.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station' },
-  { id: 'scada', title: 'SCADA Training', short: 'Design plant monitoring, historical data and alarm systems.', icon: BarChart3, duration: '8 Weeks', level: 'Intermediate', image: '/scada.jpg', topics: ['SCADA architecture', 'Tag database', 'Graphics', 'Alarming', 'Historical trends'], project: 'Water treatment plant supervisory system' },
+  { id: 'plc', title: 'PLC Programming', short: 'Logic, I/O, timers, counters and real machine control.', icon: CircuitBoard, duration: '2 Months', level: 'Beginner', image: '/siemens-plc.webp', topics: ['PLC architecture', 'Ladder Logic', 'Timers and counters', 'Analog I/O', 'Diagnostics'], project: 'Automatic bottle filling and sorting system' },
+  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '1 Month', level: 'Beginner', image: '/hmi.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station' },
+  { id: 'scada', title: 'SCADA Training', short: 'Design plant monitoring, historical data and alarm systems.', icon: BarChart3, duration: '1 Month', level: 'Intermediate', image: '/scada.jpg', topics: ['SCADA architecture', 'Tag database', 'Graphics', 'Alarming', 'Historical trends'], project: 'Water treatment plant supervisory system' },
   { id: 'vfd', title: 'VFD Programming', short: 'Configure drives for speed, torque and motor protection.', icon: Gauge, duration: '5 Weeks', level: 'Beginner', image: '/sinamics-training.jpg', topics: ['Drive fundamentals', 'Motor parameters', 'PID control', 'PLC networking', 'Fault diagnosis'], project: 'Variable-speed pump and fan control' },
   { id: 'wiring', title: 'Industrial Hardware Wiring', short: 'Panel layout, sensors, relays, MCBs and safe termination.', icon: Zap, duration: '6 Weeks', level: 'Beginner', image: '/sinamics-drives.webp', topics: ['Power distribution', 'Sensor wiring', 'Relay panels', 'Cable routing', 'Panel testing'], project: 'Complete motor control and I/O panel' },
   { id: 'troubleshooting', title: 'Troubleshooting', short: 'Diagnose faults logically using instruments and PLC data.', icon: Settings, duration: '4 Weeks', level: 'Intermediate', image: '/automation.jpg', topics: ['Electrical safety', 'Voltage and continuity', 'PLC diagnosis', 'I/O forcing', 'Fault reports'], project: 'Simulated production line fault hunt' },
@@ -36,7 +36,9 @@ const tools = [
   { name: 'GX-WORKS', mark: 'GX', tone: 'green' },
   { name: 'KINCO BUILDER', mark: 'KB', tone: 'red' },
   { name: 'TIA PORTAL', mark: 'TIA', tone: 'blue' },
-  { name: 'XG5000', mark: 'XG', tone: 'ink' }
+  { name: 'XG5000', mark: 'XG', tone: 'ink' },
+  { name: 'SIEMENS', logo: '/siemens-logo.svg', tone: 'cyan' },
+  { name: 'ABB', logo: '/abb-logo.svg', tone: 'red' }
 ]
 
 function openWhatsApp(message = 'Hello RAVEX Automation, I want to know more about your training.') {
@@ -261,6 +263,22 @@ function App() {
     setSubmitted(true)
   }
 
+  const requestDemoOnWhatsApp = (event) => {
+    const form = event.currentTarget.form
+    if (!form.reportValidity()) return
+
+    const data = Object.fromEntries(new FormData(form))
+    const details = [
+      'Hello RAVEX Automation, I would like to request a demo class.',
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      data.email && `Email: ${data.email}`,
+      data.course && `Interested in: ${data.course}`,
+      data.message && `Message: ${data.message}`
+    ].filter(Boolean).join('\n')
+    openWhatsApp(details)
+  }
+
   if (isAdmin) return <AdminPanel onExit={() => { window.location.hash = ''; setIsAdmin(false) }} />
 
   return (
@@ -314,7 +332,9 @@ function App() {
               <div className="tools-track">
                 {[...tools, ...tools].map((tool, index) => (
                   <article className="tool-card" key={`${tool.name}-${index}`}>
-                    <span className={`tool-mark tone-${tool.tone}`}>{tool.mark}</span>
+                    <span className={`tool-mark tone-${tool.tone} ${tool.logo ? 'tool-brand-mark' : ''}`}>
+                      {tool.logo ? <img src={tool.logo} alt={`${tool.name} logo`} /> : tool.mark}
+                    </span>
                     <h3>{tool.name}</h3>
                   </article>
                 ))}
@@ -417,17 +437,20 @@ function App() {
               <h2>Ready to work in <em>industrial automation?</em></h2>
               <p>Tell us what you want to learn. Our team will help you choose the right course.</p>
               <div className="contact-points">
-                <button onClick={() => openWhatsApp()}><span><Phone /></span><div><small>WhatsApp</small><strong>79736 14285</strong></div></button>
+                <button onClick={() => openWhatsApp()}><span><Phone /></span><div><small>WhatsApp</small><strong>+91-7973614285</strong></div></button>
                 <button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><span><Mail /></span><div><small>Email</small><strong>ravexautomation@gmail.com</strong></div></button>
               </div>
             </div>
             <form className="enquiry-form reveal" onSubmit={submitEnquiry}>
               {submitted && <div className="success-message"><CheckCircle2 /> Your enquiry has been saved. Our team will contact you.</div>}
-              <div className="form-row"><label>Full name<input name="name" required placeholder="Enter your name" /></label><label>Phone number<input name="phone" required type="tel" placeholder="+91 79736 14285" /></label></div>
+              <div className="form-row"><label>Full name<input name="name" required placeholder="Enter your name" /></label><label>Phone number<input name="phone" required type="tel" placeholder="+91-7973614285" /></label></div>
               <label>Email address<input name="email" type="email" placeholder="you@example.com" /></label>
               <label>Interested in<select name="course" defaultValue=""><option value="" disabled>Select a training program</option>{siteCourses.map(course => <option key={course.id}>{course.title}</option>)}</select></label>
               <label>Your message<textarea name="message" rows="3" placeholder="Tell us about your learning goals"></textarea></label>
-              <button className="btn form-btn" type="submit">Submit enquiry <ArrowRight size={18} /></button>
+              <div className="form-actions">
+                <button className="btn form-btn" type="submit">Submit enquiry <ArrowRight size={18} /></button>
+                <button className="form-whatsapp" type="button" onClick={requestDemoOnWhatsApp}><MessageCircle size={18} /> Request demo on WhatsApp</button>
+              </div>
               <small className="privacy"><ShieldCheck size={14} /> Your details are kept private.</small>
             </form>
           </div>
@@ -438,7 +461,7 @@ function App() {
           <div><Logo light /><p>Practical industrial automation training for the engineers of tomorrow.</p></div>
           <div><h4>Training</h4>{siteCourses.slice(0, 5).map(course => <button key={course.id} onClick={() => setSelectedCourse(course)}>{course.title}</button>)}</div>
           <div><h4>Quick links</h4><button onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>About RAVEX</button><button onClick={() => document.getElementById('video-shorts')?.scrollIntoView({ behavior: 'smooth' })}>Video shorts</button><button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>Projects</button><button onClick={() => document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })}>Admission</button></div>
-          <div><h4>Contact</h4><button onClick={() => openWhatsApp()}><Phone size={15} /> 79736 14285</button><button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><Mail size={15} /> ravexautomation@gmail.com</button><button onClick={() => { window.location.hash = 'admin' }}>Admin dashboard</button><span>Learn. Practice. Automate.</span></div>
+          <div><h4>Contact</h4><button onClick={() => openWhatsApp()}><Phone size={15} /> +91-7973614285</button><button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><Mail size={15} /> ravexautomation@gmail.com</button><button onClick={() => { window.location.hash = 'admin' }}>Admin dashboard</button><span>Learn. Practice. Automate.</span></div>
         </div>
         <div className="container copyright"><span>© {currentYear} RAVEX Automation Training Division</span><span>All rights reserved</span></div>
       </footer>
