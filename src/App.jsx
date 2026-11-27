@@ -8,7 +8,7 @@ import './App.css'
 
 const courses = [
   { id: 'plc', title: 'PLC Programming', short: 'Logic, I/O, timers, counters and real machine control.', icon: CircuitBoard, duration: '2 Months', level: 'Beginner', image: '/siemens-plc.webp', topics: ['PLC architecture', 'Ladder Logic', 'Timers and counters', 'Analog I/O', 'Diagnostics'], project: 'Automatic bottle filling and sorting system' },
-  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '1 Month', level: 'Beginner', image: '/hmi.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station' },
+  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '1 Month', level: 'Beginner', image: '/simatic-hmi-comfort-panel.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station' },
   { id: 'scada', title: 'SCADA Training', short: 'Design plant monitoring, historical data and alarm systems.', icon: BarChart3, duration: '1 Month', level: 'Intermediate', image: '/scada.jpg', topics: ['SCADA architecture', 'Tag database', 'Graphics', 'Alarming', 'Historical trends'], project: 'Water treatment plant supervisory system' },
   { id: 'vfd', title: 'VFD Programming', short: 'Configure drives for speed, torque and motor protection.', icon: Gauge, duration: '5 Weeks', level: 'Beginner', image: '/sinamics-training.jpg', topics: ['Drive fundamentals', 'Motor parameters', 'PID control', 'PLC networking', 'Fault diagnosis'], project: 'Variable-speed pump and fan control' },
   { id: 'wiring', title: 'Industrial Hardware Wiring', short: 'Panel layout, sensors, relays, MCBs and safe termination.', icon: Zap, duration: '6 Weeks', level: 'Beginner', image: '/sinamics-drives.webp', topics: ['Power distribution', 'Sensor wiring', 'Relay panels', 'Cable routing', 'Panel testing'], project: 'Complete motor control and I/O panel' },
@@ -29,14 +29,14 @@ const technologies = ['PLC', 'HMI', 'SCADA', 'VFD', 'Ethernet/IP', 'Profibus', '
 const currentYear = new Date().getFullYear()
 
 const software = [
-  { name: 'STEP-7 MICROWIN SMART', mark: 'S7', tone: 'blue' },
-  { name: 'WPLSOFT', mark: 'WP', tone: 'orange' },
-  { name: 'ISPSOFT', mark: 'ISP', tone: 'cyan' },
-  { name: 'RS-LOGIX', mark: 'RS', tone: 'navy' },
-  { name: 'GX-WORKS', mark: 'GX', tone: 'green' },
-  { name: 'KINCO BUILDER', mark: 'KB', tone: 'red' },
-  { name: 'TIA PORTAL', mark: 'TIA', tone: 'blue' },
-  { name: 'XG5000', mark: 'XG', tone: 'ink' }
+  { name: 'STEP-7 MICROWIN SMART', logo: '/microwin-logo.jpg', logoAlt: 'STEP 7 Micro/WIN SMART software', tone: 'blue' },
+  { name: 'WPLSOFT', logo: '/wplsoft-logo.jpg', logoAlt: 'WPLSoft software', tone: 'orange' },
+  { name: 'ISPSOFT', logo: '/ispsoft-logo.jpg', logoAlt: 'ISPSoft software', tone: 'cyan' },
+  { name: 'RS-LOGIX', logo: '/rs-logix-logo.png', logoAlt: 'RSLogix software', tone: 'navy' },
+  { name: 'GX-WORKS', logo: '/gx-works-logo.jpg', logoAlt: 'GX Works software', tone: 'green' },
+  { name: 'KINCO BUILDER', logo: '/kinco-builder-logo.png', logoAlt: 'KincoBuilder V8.5En software logo', tone: 'red' },
+  { name: 'TIA PORTAL', logo: '/tia-portal-logo.jpg', logoAlt: 'TIA Portal software', tone: 'blue' },
+  { name: 'XG5000', logo: '/xg5000-logo.jpg', logoAlt: 'XG5000 software', tone: 'ink' }
 ]
 
 const brands = [
@@ -358,7 +358,9 @@ function App() {
                   <div className="tools-track software-track">
                     {[...software, ...software].map((tool, index) => (
                       <article className="tool-card" key={`${tool.name}-${index}`}>
-                        <span className={`tool-mark tone-${tool.tone}`}>{tool.mark}</span>
+                        <span className={`tool-mark tone-${tool.tone} tool-brand-mark`}>
+                          <img src={tool.logo} alt={tool.logoAlt} />
+                        </span>
                         <h3>{tool.name}</h3>
                       </article>
                     ))}
