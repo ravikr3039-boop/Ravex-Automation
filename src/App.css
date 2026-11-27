@@ -350,61 +350,6 @@ footer { background:#061428; color:#aab7c9; padding:58px 0 20px; }.footer-grid {
   .modal-backdrop { padding:8px; }
   .course-modal { max-height:calc(100vh - 16px); }
 }
-body { background:#f6f8fb; line-height:1.55; }
-section[id] { scroll-margin-top:96px; }
-.header { background:rgba(255,255,255,.95); box-shadow:0 6px 24px rgba(7,24,47,.045); }
-.nav-links button { transition:color .2s ease; }
-.nav-links button:focus-visible,
-.footer-grid button:focus-visible,
-.btn:focus-visible,
-.course-enquire:focus-visible,
-.course-view:focus-visible,
-.play-btn:focus-visible,
-.form-whatsapp:focus-visible,
-.menu-btn:focus-visible,
-.contact-points button:focus-visible {
-  outline:3px solid rgba(23,104,230,.38);
-  outline-offset:3px;
-}
-.hero-section { background:radial-gradient(ellipse at 78% 35%,rgba(255,255,255,.92),transparent 36%),linear-gradient(135deg,#f8fafc 0%,#edf4fb 72%,#e7eff9 100%); }
-.hero-copy h1 { font-size:clamp(46px,4.6vw,58px); line-height:1.04; letter-spacing:-.052em; }
-.hero-lead { max-width:560px; }
-.fc-one { left:16px; }
-.fc-two { right:14px; }
-.floating-card { border:1px solid rgba(224,232,242,.85); border-radius:13px; box-shadow:0 14px 34px rgba(7,24,47,.13); }
-.audience-tags span { border-color:#dbe5f1; box-shadow:0 3px 10px rgba(7,24,47,.025); }
-.technology-section { box-shadow:0 10px 24px rgba(7,24,47,.08); }
-.tools-section { background:linear-gradient(180deg,#f7f9fc 0%,#f2f6fb 100%); }
-.vendor-row-label { display:flex; align-items:center; gap:9px; }
-.vendor-row-label:before { content:""; width:18px; height:2px; background:var(--orange); border-radius:2px; }
-.tool-card { border-color:#e2e9f2; border-radius:15px; box-shadow:0 8px 24px rgba(7,24,47,.07); }
-.tool-card:hover { box-shadow:0 18px 36px rgba(7,24,47,.12); }
-.course-card { border-color:#e3e9f1; border-radius:15px; box-shadow:0 8px 24px rgba(7,24,47,.055); }
-.course-image { height:204px; }
-.course-category { border-radius:20px; padding:7px 11px; }
-.course-view { background:linear-gradient(135deg,#1768e6,#1259c8); }
-.path-options button,
-.contact-points button { border-radius:12px; }
-.path-options button { border-color:#e1e8f1; }
-.enquiry-form { border-color:#e3e9f1; border-radius:16px; box-shadow:0 20px 52px rgba(7,24,47,.075); }
-.enquiry-form input,
-.enquiry-form select,
-.enquiry-form textarea { border-radius:8px; }
-.form-whatsapp { border-radius:8px; box-shadow:0 8px 18px rgba(37,211,102,.14); }
-.project-card { border-radius:14px; }
-.course-modal { border-radius:16px; box-shadow:0 28px 80px rgba(3,13,29,.28); }
-.modal-close { box-shadow:0 5px 16px rgba(7,24,47,.16); }
-@media (max-width:700px) {
-  section[id] { scroll-margin-top:82px; }
-  .hero-copy h1 { font-size:clamp(32px,10vw,42px); }
-  .course-image { height:170px; }
-}
-@media (max-width:430px) {
-  .hero-copy h1 { font-size:36px; }
-}
-@media (max-width:360px) {
-  .hero-copy h1 { font-size:30px; }
-}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
   .reveal { opacity:1; transform:none; animation:none!important; }
