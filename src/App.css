@@ -22,9 +22,10 @@
 .nav-cta { min-height:44px; }
 .menu-btn { display:none; border:0; background:none; color:var(--ink); }
 
-.hero-section { min-height:620px; background:linear-gradient(135deg,#f8fafc 0%,#edf4fb 72%,#e7eff9 100%); position:relative; overflow:hidden; }
-.hero-section:before { content:""; position:absolute; width:520px; height:520px; right:-180px; top:-250px; border:1px solid rgba(23,104,230,.12); border-radius:50%; box-shadow:0 0 0 70px rgba(23,104,230,.025),0 0 0 140px rgba(23,104,230,.018); }
-.hero-grid { display:grid; grid-template-columns:51% 49%; align-items:center; min-height:620px; }
+.hero-section { min-height:620px; background:linear-gradient(135deg,#f8fafc 0%,#edf4fb 72%,#e7eff9 100%); position:relative; overflow:hidden; isolation:isolate; }
+.hero-section:after { content:""; position:absolute; z-index:-1; inset:-12px; background:url('/industrial-automation.webp') center/cover no-repeat; filter:blur(7px) saturate(.7); opacity:.18; transform:scale(1.03); pointer-events:none; }
+.hero-section:before { content:""; position:absolute; z-index:-1; width:520px; height:520px; right:-180px; top:-250px; border:1px solid rgba(23,104,230,.12); border-radius:50%; box-shadow:0 0 0 70px rgba(23,104,230,.025),0 0 0 140px rgba(23,104,230,.018); pointer-events:none; }
+.hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:51% 49%; align-items:center; min-height:620px; }
 .hero-copy { padding:48px 25px 48px 0; position:relative; z-index:2; }
 .hero-copy.reveal,.hero-copy.reveal.is-visible { opacity:1!important; transform:none!important; animation:none!important; }
 .hero-copy>.eyebrow { display:flex; }
