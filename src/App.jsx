@@ -28,7 +28,7 @@ const videoShorts = [
 const technologies = ['PLC', 'HMI', 'SCADA', 'VFD', 'Ethernet/IP', 'Profibus', 'Modbus', 'Safety Systems', 'Industrial IoT']
 const currentYear = new Date().getFullYear()
 
-const tools = [
+const software = [
   { name: 'STEP-7 MICROWIN SMART', mark: 'S7', tone: 'blue' },
   { name: 'WPLSOFT', mark: 'WP', tone: 'orange' },
   { name: 'ISPSOFT', mark: 'ISP', tone: 'cyan' },
@@ -36,9 +36,17 @@ const tools = [
   { name: 'GX-WORKS', mark: 'GX', tone: 'green' },
   { name: 'KINCO BUILDER', mark: 'KB', tone: 'red' },
   { name: 'TIA PORTAL', mark: 'TIA', tone: 'blue' },
-  { name: 'XG5000', mark: 'XG', tone: 'ink' },
+  { name: 'XG5000', mark: 'XG', tone: 'ink' }
+]
+
+const brands = [
   { name: 'SIEMENS', logo: '/siemens-logo.svg', tone: 'cyan' },
-  { name: 'ABB', logo: '/abb-logo.svg', tone: 'red' }
+  { name: 'ABB', logo: '/abb-logo.svg', tone: 'red' },
+  { name: 'DELTA ELECTRONICS', logo: '/delta-logo.png', logoCrop: true, tone: 'blue' },
+  { name: 'GE FANUC', logo: '/ge-fanuc-logo.png', tone: 'blue' },
+  { name: 'YASKAWA', logo: '/yaskawa-logo.webp', tone: 'navy' },
+  { name: 'KINCO AUTOMATION', logo: '/kinco-logo.png', tone: 'red' },
+  { name: 'LS ELECTRIC', logo: '/ls-electric-logo.png', tone: 'blue' }
 ]
 
 function openWhatsApp(message = 'Hello RAVEX Automation, I want to know more about your training.') {
@@ -325,19 +333,37 @@ function App() {
         <section className="tools-section">
           <div className="container">
             <div className="section-heading tools-heading">
-              <div><p className="eyebrow">Modern learning stack</p><h2>Tools &amp; <em>technologies</em></h2></div>
+              <div><p className="eyebrow">Modern learning stack</p><h2>Industry brands &amp; <em>software</em></h2></div>
               <p>Practice with the platforms and frameworks used across industry and automation teams.</p>
             </div>
-            <div className="tools-marquee">
-              <div className="tools-track">
-                {[...tools, ...tools].map((tool, index) => (
-                  <article className="tool-card" key={`${tool.name}-${index}`}>
-                    <span className={`tool-mark tone-${tool.tone} ${tool.logo ? 'tool-brand-mark' : ''}`}>
-                      {tool.logo ? <img src={tool.logo} alt={`${tool.name} logo`} /> : tool.mark}
-                    </span>
-                    <h3>{tool.name}</h3>
-                  </article>
-                ))}
+            <div className="vendor-marquees">
+              <div className="vendor-marquee-row">
+                <p className="vendor-row-label">Automation brands</p>
+                <div className="tools-marquee brand-marquee" aria-label="Automation brands">
+                  <div className="tools-track brand-track">
+                    {[...brands, ...brands].map((brand, index) => (
+                      <article className="tool-card" key={`${brand.name}-${index}`}>
+                        <span className={`tool-mark tone-${brand.tone} tool-brand-mark ${brand.logoCrop ? 'tool-brand-mark--crop' : ''}`}>
+                          <img src={brand.logo} alt={`${brand.name} logo`} />
+                        </span>
+                        <h3>{brand.name}</h3>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="vendor-marquee-row">
+                <p className="vendor-row-label">Automation software</p>
+                <div className="tools-marquee software-marquee" aria-label="Automation software">
+                  <div className="tools-track software-track">
+                    {[...software, ...software].map((tool, index) => (
+                      <article className="tool-card" key={`${tool.name}-${index}`}>
+                        <span className={`tool-mark tone-${tool.tone}`}>{tool.mark}</span>
+                        <h3>{tool.name}</h3>
+                      </article>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
