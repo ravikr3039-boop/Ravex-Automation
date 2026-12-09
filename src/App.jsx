@@ -1,22 +1,82 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowRight, Award, BarChart3, CheckCircle2, ChevronDown, ChevronRight, CircuitBoard,
-  ClipboardCheck, Factory, Gauge, Mail, Menu, MessageCircle, MonitorCog, Phone, Play, Settings,
+  ClipboardCheck, Factory, Gauge, Mail, Menu, MonitorCog, Play, Settings,
   ShieldCheck, Users, X, Zap
 } from 'lucide-react'
 import './App.css'
 
 const courses = [
-  { id: 'plc', title: 'PLC Programming', short: 'Logic, I/O, timers, counters and real machine control.', icon: CircuitBoard, duration: '2 Months', level: 'Beginner', image: '/siemens-plc.webp', topics: ['PLC architecture', 'Ladder Logic', 'Timers and counters', 'Analog I/O', 'Diagnostics'], project: 'Automatic bottle filling and sorting system' },
-  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '1 Month', level: 'Beginner', image: '/simatic-hmi-comfort-panel.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station' },
-  { id: 'scada', title: 'SCADA Training', short: 'Design plant monitoring, historical data and alarm systems.', icon: BarChart3, duration: '1 Month', level: 'Intermediate', image: '/scada.jpg', topics: ['SCADA architecture', 'Tag database', 'Graphics', 'Alarming', 'Historical trends'], project: 'Water treatment plant supervisory system' },
-  { id: 'vfd', title: 'VFD Programming', short: 'Configure drives for speed, torque and motor protection.', icon: Gauge, duration: '5 Weeks', level: 'Beginner', image: '/sinamics-training.jpg', topics: ['Drive fundamentals', 'Motor parameters', 'PID control', 'PLC networking', 'Fault diagnosis'], project: 'Variable-speed pump and fan control' },
-  { id: 'wiring', title: 'Industrial Hardware Wiring', short: 'Panel layout, sensors, relays, MCBs and safe termination.', icon: Zap, duration: '6 Weeks', level: 'Beginner', image: '/sinamics-drives.webp', topics: ['Power distribution', 'Sensor wiring', 'Relay panels', 'Cable routing', 'Panel testing'], project: 'Complete motor control and I/O panel' },
-  { id: 'troubleshooting', title: 'Troubleshooting', short: 'Diagnose faults logically using instruments and PLC data.', icon: Settings, duration: '4 Weeks', level: 'Intermediate', image: '/automation.jpg', topics: ['Electrical safety', 'Voltage and continuity', 'PLC diagnosis', 'I/O forcing', 'Fault reports'], project: 'Simulated production line fault hunt' },
-  { id: 'commissioning', title: 'PLC/HMI/VFD Commissioning', short: 'Commission complete automation systems at the site.', icon: ClipboardCheck, duration: '6 Weeks', level: 'Advanced', image: '/robot-system.webp', topics: ['Pre-commission checks', 'I/O verification', 'Loop testing', 'Safety validation', 'Handover'], project: 'End-to-end machine commissioning checklist' },
-  { id: 'communication', title: 'Industrial Communication', short: 'Connect devices with Modbus, Profibus, Ethernet/IP and OPC UA.', icon: CircuitBoard, duration: '7 Weeks', level: 'Intermediate', image: '/industrial-automation.webp', topics: ['Network topology', 'Modbus RTU/TCP', 'Ethernet/IP', 'Profibus', 'Network diagnostics'], project: 'Multi-device PLC and HMI network' },
-  { id: 'software', title: 'Industrial Software Training', short: 'Hands-on Siemens, Allen-Bradley, Mitsubishi and design tools.', icon: MonitorCog, duration: '10 Weeks', level: 'All Levels', image: '/robotics-realistic.png', topics: ['TIA Portal', 'Studio 5000', 'GX Works', 'WinCC', 'CAD basics'], project: 'Vendor-neutral compact workstation' },
-  { id: 'projects', title: 'Practical Industrial Projects', short: 'Apply skills to realistic, fully integrated automation projects.', icon: Factory, duration: '12 Weeks', level: 'Advanced', image: '/bottle-filling.png', topics: ['Project planning', 'Panel assembly', 'PLC/HMI integration', 'VFD control', 'Testing and documentation'], project: 'Automated sorting and packaging cell' }
+  { id: 'plc', title: 'PLC Programming', short: 'Logic, I/O, timers, counters and real machine control.', icon: CircuitBoard, duration: '2 Months', level: 'Beginner', image: '/siemens-plc.webp', topics: ['PLC architecture', 'Ladder Logic', 'Timers and counters', 'Analog I/O', 'Diagnostics'], project: 'Automatic bottle filling and sorting system', modules: [
+    { title: 'PLC Fundamentals', topics: ['PLC architecture', 'CPU, I/O and power supplies', 'Programming languages', 'Manufacturer selection'] },
+    { title: 'Ladder Logic', topics: ['Contacts and coils', 'Bit logic', 'Seal-in circuits', 'Logic troubleshooting'] },
+    { title: 'Industrial Instructions', topics: ['Timers and counters', 'Compare instructions', 'Move and math operations', 'Sequence control'] },
+    { title: 'Analog & Sensors', topics: ['Digital and analog I/O', 'Sensor interfacing', 'Scaling values', 'Limit and alarm setup'] },
+    { title: 'Project & Diagnostics', topics: ['Program organization', 'Online monitoring', 'Fault diagnostics', 'Bottle-filling project'] }
+  ] },
+  { id: 'hmi', title: 'HMI Programming', short: 'Build operator screens with alarms, trends and navigation.', icon: MonitorCog, duration: '1 Month', level: 'Beginner', image: '/simatic-hmi-comfort-panel.jpg', topics: ['Screen design', 'Tags and scripting', 'Alarms and recipes', 'Trends', 'Remote access'], project: 'Conveyor and tank operator station', modules: [
+    { title: 'HMI Fundamentals', topics: ['HMI hardware', 'Project structure', 'Device and PC connection', 'Screen planning'] },
+    { title: 'Graphics & Navigation', topics: ['Buttons and indicators', 'Text and numeric displays', 'Pop-ups', 'Navigation'] },
+    { title: 'PLC-HMI Communication', topics: ['Tag creation', 'Data mapping', 'Read/write variables', 'Address verification'] },
+    { title: 'Process Features', topics: ['Alarm management', 'Recipes', 'Historical trends', 'User levels'] },
+    { title: 'Application Project', topics: ['Conveyor visualization', 'Tank control', 'Event reporting', 'Operator simulation'] }
+  ] },
+  { id: 'scada', title: 'SCADA Training', short: 'Design plant monitoring, historical data and alarm systems.', icon: BarChart3, duration: '1 Month', level: 'Intermediate', image: '/scada.jpg', topics: ['SCADA architecture', 'Tag database', 'Graphics', 'Alarming', 'Historical trends'], project: 'Water treatment plant supervisory system', modules: [
+    { title: 'SCADA Concepts', topics: ['System architecture', 'RTU, PLC and server roles', 'Redundancy basics', 'Security'] },
+    { title: 'Project Configuration', topics: ['New project setup', 'Communication drivers', 'Tag database', 'Data types'] },
+    { title: 'Visualization', topics: ['Plant graphics', 'Animated objects', 'Navigation', 'Trend displays'] },
+    { title: 'Alarms & Events', topics: ['Alarm configuration', 'Priorities', 'Acknowledgement', 'Event logs'] },
+    { title: 'Reporting & Project', topics: ['Historical data', 'Reports and trends', 'Recipes', 'Water treatment simulation'] }
+  ] },
+  { id: 'vfd', title: 'VFD Programming', short: 'Configure drives for speed, torque and motor protection.', icon: Gauge, duration: '5 Weeks', level: 'Beginner', image: '/sinamics-training.jpg', topics: ['Drive fundamentals', 'Motor parameters', 'PID control', 'PLC networking', 'Fault diagnosis'], project: 'Variable-speed pump and fan control', modules: [
+    { title: 'VFD Fundamentals', topics: ['AC motor principles', 'Drive components', 'Control modes', 'Safe isolation'] },
+    { title: 'Parameter Setup', topics: ['Motor nameplate data', 'Ramp times', 'Limits', 'Control sources'] },
+    { title: 'Drive Operation', topics: ['Local and remote control', 'Digital I/O', 'Analog speed reference', 'Braking'] },
+    { title: 'PID & Communication', topics: ['PID fundamentals', 'Process tuning', 'PLC integration', 'Fieldbus basics'] },
+    { title: 'Service & Project', topics: ['Fault logs', 'Maintenance checks', 'Pump and fan control', 'Commissioning report'] }
+  ] },
+  { id: 'wiring', title: 'Industrial Hardware Wiring', short: 'Panel layout, sensors, relays, MCBs and safe termination.', icon: Zap, duration: '6 Weeks', level: 'Beginner', image: '/sinamics-drives.webp', topics: ['Power distribution', 'Sensor wiring', 'Relay panels', 'Cable routing', 'Panel testing'], project: 'Complete motor control and I/O panel', modules: [
+    { title: 'Electrical Safety', topics: ['Lockout and tagout', 'Panel PPE', 'Testing instruments', 'Fault prevention'] },
+    { title: 'Power Distribution', topics: ['MCB and fuse selection', 'Contactor and overload', 'SMPS wiring', 'Earthing'] },
+    { title: 'Field Devices', topics: ['Sensors and switches', 'Limit switches', 'Solenoid valves', 'Cable glands'] },
+    { title: 'Panel Assembly', topics: ['Layout planning', 'DIN rail mounting', 'Ferrules and termination', 'Cable routing'] },
+    { title: 'Testing', topics: ['Continuity testing', 'Insulation checks', 'I/O testing', 'Final panel inspection'] }
+  ] },
+  { id: 'troubleshooting', title: 'Troubleshooting', short: 'Diagnose faults logically using instruments and PLC data.', icon: Settings, duration: '4 Weeks', level: 'Intermediate', image: '/automation.jpg', topics: ['Electrical safety', 'Voltage and continuity', 'PLC diagnosis', 'I/O forcing', 'Fault reports'], project: 'Simulated production line fault hunt', modules: [
+    { title: 'Fault Diagnosis', topics: ['Troubleshooting process', 'Symptom analysis', 'Root-cause method', 'Safety checks'] },
+    { title: 'Electrical Testing', topics: ['Voltage and continuity', 'Measuring instruments', 'Sensor testing', 'Supply faults'] },
+    { title: 'PLC Troubleshooting', topics: ['Online monitoring', 'Status indicators', 'I/O forcing', 'Program traces'] },
+    { title: 'HMI & Network Faults', topics: ['Tag mismatch', 'Communication errors', 'Alarm interpretation', 'Network checks'] },
+    { title: 'Fault Resolution', topics: ['Fault hunt exercises', 'Spare and replacement checks', 'Documentation', 'Shift handover'] }
+  ] },
+  { id: 'commissioning', title: 'PLC/HMI/VFD Commissioning', short: 'Commission complete automation systems at the site.', icon: ClipboardCheck, duration: '6 Weeks', level: 'Advanced', image: '/robot-system.webp', topics: ['Pre-commission checks', 'I/O verification', 'Loop testing', 'Safety validation', 'Handover'], project: 'End-to-end machine commissioning checklist', modules: [
+    { title: 'Commission Planning', topics: ['Scope and drawings', 'Method statements', 'Pre-commission checklist', 'Team coordination'] },
+    { title: 'Power & Safety', topics: ['Isolation checks', 'Earthing', 'Safety circuits', 'Interlock validation'] },
+    { title: 'Device Checkout', topics: ['Sensor testing', 'Actuator testing', 'PLC I/O verification', 'Drive setup'] },
+    { title: 'Loop & System Testing', topics: ['Dry run', 'Control-loop tuning', 'HMI verification', 'Alarms and trips'] },
+    { title: 'Handover', topics: ['As-built documents', 'Spares and backups', 'Operator training', 'Commissioning report'] }
+  ] },
+  { id: 'communication', title: 'Industrial Communication', short: 'Connect devices with Modbus, Profibus, Ethernet/IP and OPC UA.', icon: CircuitBoard, duration: '7 Weeks', level: 'Intermediate', image: '/industrial-automation.webp', topics: ['Network topology', 'Modbus RTU/TCP', 'Ethernet/IP', 'Profibus', 'Network diagnostics'], project: 'Multi-device PLC and HMI network', modules: [
+    { title: 'Network Basics', topics: ['OSI fundamentals', 'Network topologies', 'IP addressing', 'Industrial cables'] },
+    { title: 'Modbus', topics: ['Modbus RTU', 'Modbus TCP', 'Registers', 'Master and slave setup'] },
+    { title: 'Fieldbuses', topics: ['Profibus', 'Device configuration', 'Network addressing', 'Master and slave devices'] },
+    { title: 'Ethernet/IP', topics: ['Ethernet concepts', 'Switch setup', 'Device discovery', 'Tag communication'] },
+    { title: 'Diagnostics & Project', topics: ['Network monitoring', 'Packet and status checks', 'Troubleshooting', 'Integrated device network'] }
+  ] },
+  { id: 'software', title: 'Industrial Software Training', short: 'Hands-on Siemens, Allen-Bradley, Mitsubishi and design tools.', icon: MonitorCog, duration: '10 Weeks', level: 'All Levels', image: '/robotics-realistic.png', topics: ['TIA Portal', 'Studio 5000', 'GX Works', 'WinCC', 'CAD basics'], project: 'Vendor-neutral compact workstation', modules: [
+    { title: 'Siemens Tools', topics: ['TIA Portal setup', 'Hardware configuration', 'Step 7 programming', 'WinCC basics'] },
+    { title: 'Allen-Bradley Tools', topics: ['Studio 5000 project', 'RSLogix concepts', 'Tags and routines', 'HMI integration'] },
+    { title: 'Mitsubishi Tools', topics: ['GX Works3 project', 'Device mapping', 'Instruction sets', 'Simulation'] },
+    { title: 'Other Platforms', topics: ['Delta ISPSoft', 'LS XG5000', 'KincoBuilder', 'Vendor comparisons'] },
+    { title: 'Integrated Practice', topics: ['Vendor-neutral design', 'Cross-platform I/O', 'Software backup', 'Compact workstation'] }
+  ] },
+  { id: 'projects', title: 'Practical Industrial Projects', short: 'Apply skills to realistic, fully integrated automation projects.', icon: Factory, duration: '12 Weeks', level: 'Advanced', image: '/bottle-filling.png', topics: ['Project planning', 'Panel assembly', 'PLC/HMI integration', 'VFD control', 'Testing and documentation'], project: 'Automated sorting and packaging cell', modules: [
+    { title: 'Project Planning', topics: ['Requirement study', 'Electrical drawings', 'Bill of materials', 'Project schedule'] },
+    { title: 'Panel Building', topics: ['Panel layout', 'Power distribution', 'I/O termination', 'Cable labeling'] },
+    { title: 'Control Development', topics: ['PLC logic', 'HMI screens', 'Safety interlocks', 'Sequence control'] },
+    { title: 'Motion & Networks', topics: ['VFD commissioning', 'Motor control', 'Industrial networks', 'Sensor integration'] },
+    { title: 'Testing & Delivery', topics: ['Dry and live testing', 'Troubleshooting', 'Documentation', 'Sorting and packaging demo'] }
+  ] }
 ]
 
 const videoShorts = [
@@ -51,6 +111,15 @@ const brands = [
 
 function openWhatsApp(message = 'Hello RAVEX Automation, I want to know more about your training.') {
   window.open(`https://wa.me/917973614285?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+}
+
+function WhatsAppMark() {
+  return (
+    <svg className="whatsapp-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.4 11.6a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-4.8a8.4 8.4 0 1 1 16.3-3.6Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M8.7 7.5 7.8 7c-.4-.2-.8-.1-1 .3-.6.8-.9 1.8-.7 2.9.4 2.5 3 5.4 5.8 6.7 1.1.5 2.1.5 3 .1.5-.2.6-.7.4-1.1l-.5-.8-1.8-.8-.9.9c-1.6-.8-2.8-2-3.5-3.5l.8-.9-.7-1.8Z" fill="currentColor" />
+    </svg>
+  )
 }
 
 function Logo({ light = false }) {
@@ -135,6 +204,20 @@ function CourseModal({ course, onClose }) {
           <div className="modal-grid">
             <div><h4>What you will learn</h4><ul>{course.topics.map(topic => <li key={topic}><CheckCircle2 size={16} />{topic}</li>)}</ul></div>
             <div><h4>Practical project</h4><p className="project-box"><Factory size={18} />{course.project}</p></div>
+          </div>
+          <div className="curriculum-modules">
+            <div className="curriculum-heading"><h4>Course modules</h4><span>{course.modules.length} modules</span></div>
+            <div className="module-list">
+              {course.modules.map((module, index) => (
+                <article className={`module-card module-tone-${index % 5}`} key={module.title}>
+                  <div className="module-number">{String(index + 1).padStart(2, '0')}</div>
+                  <div>
+                    <h5>{module.title}</h5>
+                    <ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
           <button className="btn" onClick={() => { onClose(); document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' }) }}>Register for this course <ArrowRight size={17} /></button>
         </div>
@@ -308,6 +391,7 @@ function App() {
                 <div><strong>15+</strong><span>Years of<br />industrial insight</span></div>
                 <div><strong>10</strong><span>Specialized<br />training tracks</span></div>
                 <div><strong>100%</strong><span>Practical<br />learning</span></div>
+                <div><strong>1000+</strong><span>Students<br />trained</span></div>
               </div>
             </div>
             <div className="hero-visual reveal">
@@ -465,7 +549,7 @@ function App() {
               <h2>Ready to work in <em>industrial automation?</em></h2>
               <p>Tell us what you want to learn. Our team will help you choose the right course.</p>
               <div className="contact-points">
-                <button onClick={() => openWhatsApp()}><span><Phone /></span><div><small>WhatsApp</small><strong>+91-7973614285</strong></div></button>
+                <button className="contact-whatsapp" onClick={() => openWhatsApp()}><span><WhatsAppMark /></span><div><small>WhatsApp</small><strong>+91-7973614285</strong></div></button>
                 <button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><span><Mail /></span><div><small>Email</small><strong>ravexautomation@gmail.com</strong></div></button>
               </div>
             </div>
@@ -477,7 +561,7 @@ function App() {
               <label>Your message<textarea name="message" rows="3" placeholder="Tell us about your learning goals"></textarea></label>
               <div className="form-actions">
                 <button className="btn form-btn" type="submit">Submit enquiry <ArrowRight size={18} /></button>
-                <button className="form-whatsapp" type="button" onClick={requestDemoOnWhatsApp}><MessageCircle size={18} /> Request demo on WhatsApp</button>
+                <button className="form-whatsapp" type="button" onClick={requestDemoOnWhatsApp}><WhatsAppMark /> Request demo on WhatsApp</button>
               </div>
               <small className="privacy"><ShieldCheck size={14} /> Your details are kept private.</small>
             </form>
@@ -489,11 +573,11 @@ function App() {
           <div><Logo light /><p>Practical industrial automation training for the engineers of tomorrow.</p></div>
           <div><h4>Training</h4>{siteCourses.slice(0, 5).map(course => <button key={course.id} onClick={() => setSelectedCourse(course)}>{course.title}</button>)}</div>
           <div><h4>Quick links</h4><button onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>About RAVEX</button><button onClick={() => document.getElementById('video-shorts')?.scrollIntoView({ behavior: 'smooth' })}>Video shorts</button><button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>Projects</button><button onClick={() => document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })}>Admission</button></div>
-          <div><h4>Contact</h4><button onClick={() => openWhatsApp()}><Phone size={15} /> +91-7973614285</button><button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><Mail size={15} /> ravexautomation@gmail.com</button><button onClick={() => { window.location.hash = 'admin' }}>Admin dashboard</button><span>Learn. Practice. Automate.</span></div>
+          <div><h4>Contact</h4><button className="footer-whatsapp" onClick={() => openWhatsApp()}><WhatsAppMark /> +91-7973614285</button><button onClick={() => window.location.href = 'mailto:ravexautomation@gmail.com'}><Mail size={15} /> ravexautomation@gmail.com</button><button onClick={() => { window.location.hash = 'admin' }}>Admin dashboard</button><span>Learn. Practice. Automate.</span></div>
         </div>
         <div className="container copyright"><span>© {currentYear} RAVEX Automation Training Division</span><span>All rights reserved</span></div>
       </footer>
-      <button className="whatsapp-float" onClick={() => openWhatsApp()} aria-label="Chat on WhatsApp"><Phone fill="currentColor" /></button>
+      <button className="whatsapp-float" onClick={() => openWhatsApp()} aria-label="Chat on WhatsApp"><WhatsAppMark /></button>
       <CourseModal course={selectedCourse} onClose={() => setSelectedCourse(null)} />
     </>
   )
